@@ -19,6 +19,9 @@
   <img src="docs/chibi-idle.gif" width="150" alt="Animated Chibi Zoro from the bundled pet pack" />
 </p>
 <p align="center"><sub>Animated using the actual in-app Chibi Zoro spritesheet · Banner is illustrated artwork</sub></p>
+<img width="1600" height="939" alt="WhatsApp Image 2026-12-18 at 22 09 22" src="https://github.com/user-attachments/assets/7b75906f-f755-4069-a3bc-49b86f3ff64c" />
+<img width="1383" height="1023" alt="image" src="https://github.com/user-attachments/assets/bcfa1cbb-8a02-425c-8a47-41a8c290aa24" />
+
 
 ---
 
