@@ -1,0 +1,64 @@
+{
+  "name": "zoro-companion",
+  "productName": "Zoro Companion",
+  "version": "1.0.0",
+  "description": "An AI desktop companion: Roronoa Zoro floats over your screen, follows your active window and reacts to what you're doing in real time.",
+  "main": "src/main/index.js",
+  "author": "You",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/",
+    "build": "electron-builder --win nsis portable",
+    "build:dir": "electron-builder --win dir"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "optionalDependencies": {
+    "kokoro-js": "^1.2.1"
+  },
+  "allowScripts": {
+    "electron": true,
+    "sharp": true,
+    "onnxruntime-node": true,
+    "protobufjs": true,
+    "electron-winstaller": true
+  },
+  "build": {
+    "appId": "com.zoro.companion",
+    "productName": "Zoro Companion",
+    "files": [
+      "src/**/*",
+      "config/**/*",
+      "resources/**/*",
+      "hooks/**/*",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "asarUnpack": [
+      "src/workers/**",
+      "**/node_modules/onnxruntime-node/**",
+      "**/node_modules/onnxruntime-common/**",
+      "**/node_modules/sharp/**",
+      "**/node_modules/@img/**"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "resources/icons/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Zoro Companion"
+    },
+    "portable": {
+      "artifactName": "ZoroCompanion-Portable-${version}.exe"
+    }
+  }
+}

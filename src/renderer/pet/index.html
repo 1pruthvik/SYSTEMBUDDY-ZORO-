@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data:; img-src 'self' file: data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>Zoro</title>
+  <style>
+    html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; user-select: none; -webkit-user-select: none; }
+    #wrap { position: relative; width: 100vw; height: 100vh; }
+    canvas { position: absolute; left: 0; top: 0; image-rendering: auto; transition: filter .4s, opacity .4s; }
+    #wrap.sleep canvas { filter: brightness(.75) saturate(.7); }
+    #wrap.awaken canvas { animation: haki 0.35s infinite alternate; }
+    #wrap.hidden canvas { opacity: 0; }
+    @keyframes haki {
+      from { filter: drop-shadow(0 0 4px #8b2cff) drop-shadow(0 0 10px #3cff7a); }
+      to   { filter: drop-shadow(0 0 9px #b05cff) drop-shadow(0 0 2px #fff); }
+    }
+    #badge {
+      position: absolute; pointer-events: none; font: 600 11px/1 "Segoe UI", system-ui, sans-serif;
+      background: rgba(12, 22, 16, .82); color: #b9ffcf; border: 1px solid rgba(80, 220, 130, .6);
+      border-radius: 10px; padding: 3px 6px; display: none; white-space: nowrap;
+    }
+    #badge.show { display: block; }
+    #badge.warn { color: #ffd38a; border-color: rgba(255, 190, 90, .7); }
+    #zzz { position: absolute; pointer-events: none; font: 700 16px "Segoe UI", sans-serif; color: #dff; text-shadow: 0 1px 3px #000; display: none; }
+    #wrap.sleep #zzz { display: block; animation: float 2.4s infinite ease-in-out; }
+    @keyframes float { 0% { transform: translate(0, 6px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(10px, -16px); opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="c"></canvas>
+    <div id="badge"></div>
+    <div id="zzz">z Z</div>
+  </div>
+  <script src="sprite.js"></script>
+  <script src="pet.js"></script>
+</body>
+</html>

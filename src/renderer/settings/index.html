@@ -1,0 +1,261 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data:; img-src 'self' file: data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>Zoro Companion: Settings</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <aside>
+    <div class="brand"><span class="logo">⚔</span><div><b>Zoro Companion</b><small id="ver"></small></div></div>
+    <nav id="nav">
+      <a data-tab="welcome">👋 Setup</a>
+      <a data-tab="general">🧭 General</a>
+      <a data-tab="pets">🗡️ Pets</a>
+      <a data-tab="watching">👁 Screen watching</a>
+      <a data-tab="brain">🧠 Personality</a>
+      <a data-tab="ai">🤖 AI model</a>
+      <a data-tab="voice">🔊 Voice</a>
+      <a data-tab="stats">📊 Stats &amp; privacy</a>
+      <a data-tab="hooks">🔌 Hotkeys &amp; hooks</a>
+    </nav>
+    <div class="status-card" id="statusCard"></div>
+  </aside>
+
+  <main>
+    <!-- ───────── SETUP / ONBOARDING ───────── -->
+    <section id="tab-welcome">
+      <h1>Welcome. Let's set Zoro up.</h1>
+      <p class="muted">Five quick steps. Everything can be changed later, and nothing is sent anywhere until you choose.</p>
+      <ol class="steps" id="steps">
+        <li class="step" data-step="1">
+          <h3>1. Pick your Zoro</h3>
+          <div class="petgrid" id="obPets"></div>
+        </li>
+        <li class="step" data-step="2">
+          <h3>2. Choose Zoro's brain (AI model)</h3>
+          <div class="cards3">
+            <label class="choice"><input type="radio" name="obProv" value="ollama" /> <b>Local: Ollama</b><span>Free, private, offline. Needs about 4 GB RAM free. Model from the Ollama library (Qwen3-VL).</span></label>
+            <label class="choice"><input type="radio" name="obProv" value="gemini" /> <b>Google Gemini</b><span>Fast, free tier, very smart. Needs an API key. Screenshots go to Google.</span></label>
+            <label class="choice"><input type="radio" name="obProv" value="openai" /> <b>OpenAI-compatible</b><span>OpenAI, Groq, OpenRouter, LM Studio and others. Needs a base URL and key.</span></label>
+          </div>
+          <div id="obProvDetail" class="box"></div>
+        </li>
+        <li class="step" data-step="3">
+          <h3>3. Allow real-time screen watching?</h3>
+          <p>When ON, Zoro looks at <b>only the window you're using</b> (cropped), and only when it changed. That lets him spot errors, know what you're doing and react. Screenshots stay <b>in memory only</b> and are never saved to disk. Private windows, password managers and banking are skipped automatically (edit the list in <i>Screen watching</i>). You can turn it off anytime with <kbd id="obHotkey">Ctrl+Alt+W</kbd>, the tray icon, or by right-clicking Zoro.</p>
+          <label class="switch big"><input type="checkbox" id="obWatch" /> <span>Let Zoro watch my active window</span></label>
+          <p class="muted small">Without it, Zoro still knows which app and window title is active, tracks your time, chats, and nudges you.</p>
+        </li>
+        <li class="step" data-step="4">
+          <h3>4. Voice</h3>
+          <label class="switch"><input type="checkbox" id="obVoice" /> <span>Zoro speaks his lines out loud</span></label>
+          <p class="muted small">Uses Windows voices by default. A local AI voice (Kokoro, from Hugging Face) can be picked in the Voice tab.</p>
+        </li>
+        <li class="step" data-step="5">
+          <h3>5. Done</h3>
+          <button class="primary" id="obFinish">Start Zoro ⚔</button>
+          <span id="obMsg" class="muted"></span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ───────── GENERAL ───────── -->
+    <section id="tab-general">
+      <h1>General</h1>
+      <div class="grid2">
+        <label>Where Zoro stands
+          <select data-key="followMode">
+            <option value="window">On top of the window you're using</option>
+            <option value="floor">On the taskbar</option>
+            <option value="free">Wherever I drop him</option>
+          </select>
+        </label>
+        <label>Side of the window
+          <select data-key="perchSide">
+            <option value="left">Left</option><option value="center">Center</option><option value="right">Right</option><option value="random">Random</option>
+          </select>
+        </label>
+      </div>
+      <div class="toggles">
+        <label class="switch"><input type="checkbox" data-key="wander" /> <span>Walks around on his own</span></label>
+        <label class="switch"><input type="checkbox" data-key="gravity" /> <span>Gravity (falls when dropped)</span></label>
+        <label class="switch"><input type="checkbox" data-key="avoidCursor" /> <span>Steps aside when your mouse hovers over him</span></label>
+        <label class="switch"><input type="checkbox" data-key="hideInFullscreen" /> <span>Hide during fullscreen (games, videos, presentations)</span></label>
+        <label class="switch"><input type="checkbox" data-key="hideFromCapture" /> <span>Hide Zoro from screenshots and screen recordings</span></label>
+        <label class="switch"><input type="checkbox" data-key="alwaysOnTop" /> <span>Always on top</span></label>
+        <label class="switch"><input type="checkbox" data-key="startWithWindows" /> <span>Start with Windows</span></label>
+      </div>
+      <p class="muted small" id="trackerNote"></p>
+    </section>
+
+    <!-- ───────── PETS ───────── -->
+    <section id="tab-pets">
+      <h1>Pets</h1>
+      <div class="grid2">
+        <label>Size <output data-out="scale"></output><input type="range" min="0.4" max="1.5" step="0.05" data-key="scale" data-num /></label>
+        <label>Default frame speed (ms) <output data-out="frameMs"></output><input type="range" min="40" max="300" step="10" data-key="frameMs" data-num /></label>
+      </div>
+      <h2>Installed</h2>
+      <div class="petgrid" id="petList"></div>
+      <div class="row">
+        <button id="petImport">📁 Import pet folder…</button>
+        <button id="petFolder">Open pets folder</button>
+      </div>
+      <h2>Get more from Petdex <small class="muted">(petdex.dev, an open-source pet gallery on GitHub)</small></h2>
+      <form id="pdForm" class="row"><input id="pdQ" placeholder="Search e.g. zoro, luffy, naruto…" value="zoro" /><button class="primary">Search</button></form>
+      <div class="petgrid" id="pdResults"></div>
+    </section>
+
+    <!-- ───────── WATCHING ───────── -->
+    <section id="tab-watching">
+      <h1>Screen watching</h1>
+      <label class="switch big"><input type="checkbox" data-key="watching.enabled" /> <span>Real-time screen watching</span></label>
+      <div class="box" id="liveBox">…</div>
+      <div class="grid2">
+        <label>Look every (seconds) <output data-out="watching.intervalSec"></output><input type="range" min="5" max="120" step="1" data-key="watching.intervalSec" data-num /></label>
+        <label>Change sensitivity (lower = reacts to smaller changes) <output data-out="watching.changeThreshold"></output><input type="range" min="0" max="20" step="1" data-key="watching.changeThreshold" data-num /></label>
+        <label>Re-check anyway every (seconds) <output data-out="watching.maxStaleSec"></output><input type="range" min="30" max="1800" step="30" data-key="watching.maxStaleSec" data-num /></label>
+        <label>Screenshot width (px) <output data-out="watching.maxImageWidth"></output><input type="range" min="320" max="2048" step="64" data-key="watching.maxImageWidth" data-num /></label>
+        <label>Stop looking when idle for (seconds) <output data-out="watching.idlePauseSec"></output><input type="range" min="30" max="1800" step="30" data-key="watching.idlePauseSec" data-num /></label>
+      </div>
+      <h2>Never look at (blocklist)</h2>
+      <p class="muted small">One per line. If the app name or window title contains any of these, Zoro takes no screenshots and the title is hidden.</p>
+      <textarea id="blocklist" rows="7"></textarea>
+      <button id="saveBlocklist">Save blocklist</button>
+      <h2>Activity categories</h2>
+      <p class="muted small">How apps and sites are grouped (coding, studying, entertainment…). Unknown apps are classified by the AI once and remembered. Edit the JSON and save.</p>
+      <textarea id="catText" rows="16" spellcheck="false" class="mono"></textarea>
+      <div class="row"><button id="saveCats">Save categories</button><span id="catMsg" class="muted"></span></div>
+    </section>
+
+    <!-- ───────── BRAIN ───────── -->
+    <section id="tab-brain">
+      <h1>Personality</h1>
+      <div class="grid2">
+        <label>How often Zoro talks
+          <select data-key="brain.talkativeness">
+            <option value="quiet">Quiet (every 10 min at most)</option>
+            <option value="normal">Normal (every 3 min at most)</option>
+            <option value="chatty">Chatty (every minute)</option>
+          </select>
+        </label>
+        <label>Language
+          <input data-key="brain.language" list="langs" />
+          <datalist id="langs"><option>English</option><option>Hinglish</option><option>Hindi</option><option>Kannada</option><option>Tamil</option><option>Telugu</option><option>Japanese</option></datalist>
+        </label>
+      </div>
+      <label class="switch"><input type="checkbox" data-key="brain.nudges" /> <span>Nudges (too much YouTube, breaks, late night)</span></label>
+      <div class="grid2">
+        <label>Nudge after this much entertainment (min) <output data-out="brain.entertainmentNudgeMin"></output><input type="range" min="5" max="180" step="5" data-key="brain.entertainmentNudgeMin" data-num /></label>
+        <label>Break reminder every (min, 0 = off) <output data-out="brain.breakReminderMin"></output><input type="range" min="0" max="180" step="5" data-key="brain.breakReminderMin" data-num /></label>
+        <label>"Go to sleep" after (hour, -1 = off) <output data-out="brain.lateNightHour"></output><input type="range" min="-1" max="5" step="1" data-key="brain.lateNightHour" data-num /></label>
+        <label>Counts as away after (min) <output data-out="brain.awayMin"></output><input type="range" min="1" max="60" step="1" data-key="brain.awayMin" data-num /></label>
+      </div>
+      <h2>Persona prompt</h2>
+      <textarea id="persona" rows="9"></textarea>
+      <div class="row"><button id="savePersona">Save persona</button><button id="resetPersona">Reset to default</button><button id="testSay">🗨 Make him talk</button></div>
+    </section>
+
+    <!-- ───────── AI ───────── -->
+    <section id="tab-ai">
+      <h1>AI model</h1>
+      <label>Provider
+        <select data-key="ai.provider">
+          <option value="ollama">Ollama (local, free, private)</option>
+          <option value="gemini">Google Gemini</option>
+          <option value="openai">OpenAI-compatible</option>
+        </select>
+      </label>
+      <div class="prov" data-prov="ollama">
+        <div class="box" id="ollamaBox">Checking Ollama…</div>
+        <div class="grid2">
+          <label>Ollama URL <input data-key="ai.ollama.baseUrl" /></label>
+          <label>Vision model <input data-key="ai.ollama.visionModel" list="ollamaModels" /></label>
+          <label>Chat model (empty = same) <input data-key="ai.ollama.chatModel" list="ollamaModels" /></label>
+          <label class="switch"><input type="checkbox" data-key="ai.ollama.disableThinking" /> <span>Disable "thinking" (faster)</span></label>
+        </div>
+        <datalist id="ollamaModels"></datalist>
+        <h3>Download a vision model (from the Ollama library)</h3>
+        <div class="petgrid models" id="pullList"></div>
+        <div class="row"><input id="pullName" placeholder="any model, e.g. llava:7b" /><button id="pullBtn">Download</button></div>
+        <div id="pullProg" class="muted"></div>
+      </div>
+      <div class="prov" data-prov="gemini">
+        <p>Get a free key at <a href="#" data-link="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a>. It is stored encrypted on this PC.</p>
+        <div class="grid2">
+          <label>API key <span class="haskey" id="hasGemini"></span><input type="password" id="keyGemini" placeholder="paste key…" /></label>
+          <label>Vision model <input data-key="ai.gemini.visionModel" /></label>
+          <label>Chat model (empty = same) <input data-key="ai.gemini.chatModel" /></label>
+        </div>
+        <div class="row"><button id="saveGemini">Save key</button><button id="delGemini">Remove key</button></div>
+      </div>
+      <div class="prov" data-prov="openai">
+        <div class="grid2">
+          <label>Base URL <input data-key="ai.openai.baseUrl" /></label>
+          <label>API key <span class="haskey" id="hasOpenai"></span><input type="password" id="keyOpenai" placeholder="paste key (blank for LM Studio)…" /></label>
+          <label>Vision model <input data-key="ai.openai.visionModel" /></label>
+          <label>Chat model (empty = same) <input data-key="ai.openai.chatModel" /></label>
+        </div>
+        <div class="row"><button id="saveOpenai">Save key</button><button id="delOpenai">Remove key</button></div>
+      </div>
+      <label>Creativity (temperature) <output data-out="ai.temperature"></output><input type="range" min="0" max="1.5" step="0.05" data-key="ai.temperature" data-num /></label>
+      <div class="row"><button class="primary" id="testChat">Test chat</button><button class="primary" id="testVision">Test vision (looks at your screen)</button><button id="listModels">List models</button></div>
+      <pre id="testOut" class="out"></pre>
+    </section>
+
+    <!-- ───────── VOICE ───────── -->
+    <section id="tab-voice">
+      <h1>Voice</h1>
+      <label class="switch big"><input type="checkbox" data-key="voice.enabled" /> <span>Zoro speaks out loud</span></label>
+      <div class="grid2">
+        <label>Engine
+          <select data-key="voice.engine">
+            <option value="system">Windows voices (instant)</option>
+            <option value="kokoro">Kokoro local AI voice (Hugging Face, ~90 MB once)</option>
+          </select>
+        </label>
+        <label>Speed <output data-out="voice.rate"></output><input type="range" min="0.5" max="2" step="0.05" data-key="voice.rate" data-num /></label>
+        <label>Windows voice <select data-key="voice.systemVoice" id="sysVoices"><option value="">Automatic</option></select></label>
+        <label>Kokoro voice <select data-key="voice.kokoroVoice" id="kokoroVoices"><option value="am_fenrir">am_fenrir</option></select></label>
+      </div>
+      <div class="row"><button id="loadKokoro">Load Kokoro voices</button><button class="primary" id="testVoice">▶ Test voice</button></div>
+      <div id="ttsProg" class="muted"></div>
+    </section>
+
+    <!-- ───────── STATS ───────── -->
+    <section id="tab-stats">
+      <h1>Stats &amp; privacy</h1>
+      <div class="row"><button class="primary" id="recap">📊 Ask Zoro for a daily recap</button><button id="refreshStats">Refresh</button></div>
+      <h2>Today</h2>
+      <div id="todayBars"></div>
+      <h2>Last 7 days</h2>
+      <div id="week"></div>
+      <h2>What Zoro remembers (last 30 observations)</h2>
+      <div id="memory" class="memory"></div>
+      <h2>Privacy</h2>
+      <p class="muted small">Stored on this PC only: settings, encrypted API keys, time per category/app, short text notes of what Zoro saw (no images), and learned app categories. Screenshots are never written to disk. They go only to the AI provider you picked; with Ollama nothing leaves your PC.</p>
+      <button class="danger" id="deleteData">Delete all activity data</button>
+      <p class="muted small" id="dataDir"></p>
+    </section>
+
+    <!-- ───────── HOOKS ───────── -->
+    <section id="tab-hooks">
+      <h1>Hotkeys &amp; hooks</h1>
+      <div class="grid2">
+        <label>Show / hide Zoro <input data-key="hotkeys.toggleVisible" /><small class="hk" data-hk="toggleVisible"></small></label>
+        <label>Screen watching on / pause <input data-key="hotkeys.toggleWatching" /><small class="hk" data-hk="toggleWatching"></small></label>
+        <label>Open chat <input data-key="hotkeys.openChat" /><small class="hk" data-hk="openChat"></small></label>
+        <label>Hook server port <input data-key="hookPort" data-num type="number" min="1024" max="65535" /></label>
+      </div>
+      <p class="muted small">Format: Control+Alt+Z, Shift+F9, CommandOrControl+Shift+K…</p>
+      <h2>Coding-agent hooks</h2>
+      <p>Make Zoro react when Codex, Claude Code, Gemini CLI or any script finishes or needs you:</p>
+      <pre class="out" id="hookHelp"></pre>
+    </section>
+  </main>
+  <script src="../pet/sprite.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

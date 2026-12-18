@@ -1,0 +1,12 @@
+{
+  "_help": "Used ONLY when the AI is offline. Normally every line Zoro says is generated live by the AI.",
+  "greet": ["...Oh. You're here. Let's train.", "Oi. Took you long enough."],
+  "back": ["You're back. I wasn't sleeping. ...Fine, I was."],
+  "error": ["Something's broken on your screen. Look closer, a swordsman checks his blade."],
+  "nudge": ["Oi. That's enough slacking. Back to training.", "You call this training?"],
+  "break": ["Even I rest between sets. Stand up, stretch."],
+  "late": ["It's late. Sleep. Strong bodies need rest."],
+  "click": ["What.", "...Hm?", "Don't poke me."],
+  "offline": ["...My swords are dull. The AI isn't answering."],
+  "done": ["Done. Not bad."]
+}

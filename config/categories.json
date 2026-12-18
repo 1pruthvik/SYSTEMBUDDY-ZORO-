@@ -1,0 +1,38 @@
+{
+  "_help": "Rules for classifying what you're doing. 'apps' = process names without .exe (lowercase). 'titleKeywords' = words in the window title. Anything not matched is classified once by the AI and remembered. Edit freely in Settings > Watching.",
+  "browsers": ["chrome", "msedge", "firefox", "brave", "opera", "vivaldi", "arc", "zen", "librewolf", "comet"],
+  "categories": {
+    "coding": {
+      "apps": ["code", "code - insiders", "cursor", "windsurf", "antigravity", "devenv", "idea64", "pycharm64", "webstorm64", "clion64", "rider64", "goland64", "studio64", "sublime_text", "notepad++", "windowsterminal", "wt", "powershell", "pwsh", "cmd", "wsl", "git-bash", "mintty", "postman", "docker desktop", "dbeaver", "zed"],
+      "titleKeywords": ["github", "gitlab", "stack overflow", "stackoverflow", "localhost", "127.0.0.1", "leetcode", "codeforces", "hackerrank", "vercel", "netlify", "mdn web docs", "npm", "pypi", "hugging face", "colab", "jupyter", "kaggle", "replit", "codepen"]
+    },
+    "studying": {
+      "apps": ["acrobat", "acrord32", "sumatrapdf", "anki", "obsidian", "notion", "onenote", "xodo", "zotero"],
+      "titleKeywords": ["coursera", "udemy", "khan academy", "nptel", "swayam", "byju", "unacademy", "physics wallah", "edx", "wikipedia", "lecture", "tutorial", "course", "documentation", "docs", ".pdf", "chatgpt", "claude", "gemini", "perplexity"]
+    },
+    "work": {
+      "apps": ["winword", "excel", "powerpnt", "outlook", "olk", "teams", "ms-teams", "slack", "zoom", "webex", "figma", "photoshop", "illustrator", "afterfx", "premiere pro", "blender", "canva"],
+      "titleKeywords": ["google docs", "google sheets", "google slides", "google meet", "jira", "confluence", "trello", "asana", "linear", "gmail", "outlook", "calendar", "figma", "canva", "miro"]
+    },
+    "entertainment": {
+      "apps": ["vlc", "spotify", "netflix", "primevideo", "mpc-hc64", "potplayermini64", "wmplayer", "music.ui", "video.ui"],
+      "titleKeywords": ["youtube", "netflix", "prime video", "hotstar", "jiocinema", "jiohotstar", "sonyliv", "zee5", "twitch", "crunchyroll", "spotify", "anime", "episode", "trailer", "music", "reels", "shorts", "mx player"]
+    },
+    "social": {
+      "apps": ["discord", "telegram", "instagram"],
+      "titleKeywords": ["instagram", "facebook", "twitter", " / x", "x.com", "reddit", "linkedin", "snapchat", "threads", "pinterest", "quora", "discord", "telegram"]
+    },
+    "gaming": {
+      "apps": ["steam", "steamwebhelper", "epicgameslauncher", "riotclientux", "valorant", "minecraft", "javaw", "robloxplayerbeta", "gta5", "cs2", "leagueclient", "battle.net", "xboxpcapp"],
+      "titleKeywords": ["steam", "epic games", "valorant", "minecraft", "roblox", "chess.com", "lichess", "bgmi"]
+    },
+    "shopping": {
+      "apps": [],
+      "titleKeywords": ["amazon", "flipkart", "myntra", "meesho", "ajio", "nykaa", "swiggy", "zomato", "blinkit", "zepto"]
+    },
+    "system": {
+      "apps": ["explorer", "taskmgr", "systemsettings", "control", "mmc", "regedit"],
+      "titleKeywords": ["settings", "file explorer", "task manager", "control panel"]
+    }
+  }
+}

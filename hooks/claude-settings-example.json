@@ -1,0 +1,13 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "node \"C:/path/to/zoro-companion/hooks/pet-event.js\" working \"is coding\" claude" } ] }
+    ],
+    "Notification": [
+      { "hooks": [ { "type": "command", "command": "node \"C:/path/to/zoro-companion/hooks/pet-event.js\" waiting \"\" claude" } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "node \"C:/path/to/zoro-companion/hooks/pet-event.js\" done \"\" claude" } ] }
+    ]
+  }
+}
