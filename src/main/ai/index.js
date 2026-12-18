@@ -28,6 +28,9 @@ async function testProvider(provider, { image } = {}) {
       kind: image ? 'vision' : 'chat',
       timeoutMs: 180000,
     });
+    if (typeof text !== 'string' || !text.trim()) {
+      throw new Error('The model returned an empty response. Check the selected model and try again.');
+    }
     return { ok: true, text: text.trim().slice(0, 200), ms: Date.now() - started };
   } catch (e) {
     return { ok: false, error: friendly(e), ms: Date.now() - started };
