@@ -40,7 +40,7 @@
 <table>
   <tr>
     <td><img src="docs/pets.png" alt="Pet settings showing the three built-in Zoro packs" /><br /><strong>Choose your Zoro</strong><br /><sub>Pick a pet and adjust its size and animation speed.</sub></td>
-    <td><img src="docs/in-action.png" alt="Zoro with example speech bubbles and chat" /><br /><strong>On your desktop</strong><br /><sub>Speech bubbles, local commands, and optional AI chat.</sub></td>
+   
   </tr>
 </table>
 
