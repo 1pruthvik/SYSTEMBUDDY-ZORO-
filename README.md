@@ -15,7 +15,8 @@
 
 | Option | Cost | Privacy | What to do |
 |---|---|---|---|
-| **Ollama (recommended)** | Free | 100% local, nothing leaves your PC | Install [Ollama](https://ollama.com/download/windows), open it, then click **Download qwen3-vl:4b** in Setup (3.3 GB) |
+| **Offline (no model)** | Free | No AI service or model | Choose **Offline: no model**; local commands, animation and reminders work without AI chat or screen analysis |
+| **Ollama** | Free | 100% local, nothing leaves your PC | Install [Ollama](https://ollama.com/download/windows), open it, then click **Download qwen3-vl:4b** in Setup (3.3 GB) |
 | **Google Gemini** | Free tier | Screenshots go to Google | Get a key at https://aistudio.google.com/apikey and paste it |
 | **OpenAI-compatible** | Varies | Goes to that provider | OpenAI, Groq, OpenRouter, LM Studio (local), and others |
 
@@ -25,6 +26,16 @@
 > Want a real `.exe` instead? Double-click **`build-exe.bat`**. It creates an installer and a portable exe in `dist/`.
 
 ---
+
+## 🎥 Add Zoro to OBS (offline)
+
+1. In OBS, add a **Browser** source and check **Local file**.
+2. Browse to `obs/overlay.html` in this project folder. For an installed build, use `resources/obs/overlay.html` inside the installation folder. Keep the accompanying `resources/pets/chibi-zoro` folder in place.
+3. Set the source size to **192 × 208**, then resize and position it in your scene. The background is transparent.
+
+This is a standalone animated Chibi Zoro overlay: it works without the desktop app, internet, API keys or a model. It does **not** yet mirror the desktop pet, its chat, actions or pet selection. The project files must remain on the streaming PC. For a portable build, use the project copy of the overlay rather than a temporary extracted app folder.
+
+To capture the actual desktop pet instead, turn off **General → Hide Zoro from screenshots and screen recordings**, and add a Display Capture source in OBS. This exposes the pet to other capture tools too; turn the setting back on for privacy. Fullscreen hiding can also be disabled in General. Display Capture includes your screen, so check it for private content before streaming.
 
 ## 🔴 The off switch (always available)
 
@@ -52,12 +63,12 @@ Active window (Win32 API, ~7×/sec) ──► Zoro walks/jumps onto that window,
              Zoro reacts: speech bubble + animation + optional voice. Errors get a "🗡️ Help me fix it" button
 ```
 
-- **Error spotting:** red stack traces, failed builds, 404 pages, exceptions. Zoro explains the fix; *Help me fix it* sends that screenshot to chat for step-by-step help.
+- **Error spotting (requires a vision model):** red stack traces, failed builds, 404 pages, exceptions. Zoro explains the fix; *Help me fix it* sends that screenshot to chat for step-by-step help.
 - **Smart categories:** coding, studying, work, entertainment, social, gaming, shopping. Unknown apps are classified by the AI once and remembered (editable JSON).
 - **Nudges:** 40 min of YouTube/Instagram, no break for an hour, still up at 1 AM. Every threshold can be changed.
 - **Away/back:** he naps when you leave and greets you when you return.
 - **Daily recap:** *Stats & privacy → Ask Zoro for a daily recap*, or type `summary` in chat.
-- **Chat** (click Zoro or press Ctrl+Alt+Space). He knows your current app and recent activity. Local commands work even offline: `pause 30m`, `resume`, `watch off`, `hide for 10m`, `remind me in 20 min to drink water`, `switch pet king`, `attack`, `summary`, `help`.
+- **Chat** (AI replies require a model; click Zoro or press Ctrl+Alt+Space). He knows your current app and recent activity. Local commands work even offline: `pause 30m`, `resume`, `watch off`, `hide for 10m`, `remind me in 20 min to drink water`, `switch pet king`, `attack`, `summary`, `help`.
 - **Cooldowns:** he never talks while you're typing, and talks at most every 1 / 3 / 10 minutes (Chatty / Normal / Quiet).
 
 ---
@@ -87,6 +98,8 @@ Zoro can react when **Codex, Claude Code, Gemini CLI**, or any script finishes o
 Invoke-RestMethod -Method Post -Uri http://127.0.0.1:4545/event -ContentType 'application/json' -Body '{"state":"done","message":"Build passed","source":"script"}'
 ```
 States: `working` · `thinking` · `waiting` · `done` · `error` · `idle`.
+
+The hook server listens only on localhost and rejects browser-origin requests. It has no authentication: other local programs can still send events to it.
 - **Codex:** in `~/.codex/config.toml`, add `notify = ["node", "C:\\path\\to\\zoro-companion\\hooks\\codex-notify.js"]`
 - **Claude Code:** see `hooks/claude-settings-example.json`.
 
@@ -94,8 +107,9 @@ States: `working` · `thinking` · `waiting` · `done` · `error` · `idle`.
 
 ## 🔒 Privacy
 
+- After the app is installed, **Offline (no model)** mode needs no model download, API key or internet for its core features (initial installation and optional downloads still need internet). Screen analysis is disabled and no screenshot is captured for it. AI chat and vision features are unavailable; local commands and preset reminders still work.
 - Screenshots are **never written to disk**. They exist in memory for a few seconds (kept up to 3 minutes only for *Help me fix it*).
-- Only the **active window** is captured, not your whole screen, and only when it changed.
+- Only the **active window** is captured, not your whole screen, and only when it changed. If the matching display cannot be identified, capture is skipped rather than using another display.
 - **Saved locally:** settings, API keys (encrypted with Windows DPAPI via Electron safeStorage), time per app/category, short text notes ("editing index.js"), and learned categories.
 - *Stats & privacy → Delete all activity data* wipes it.
 - The data folder is `%APPDATA%\Zoro Companion`.
@@ -130,7 +144,7 @@ config/          categories.json, fallback-lines.json (used only when the AI is 
 tests/           npm test · tools/mock-ai.js (fake OpenAI-compatible server for offline E2E)
 ```
 
-- `npm test` runs the unit tests (settings, dHash, classifier, JSON parsing, tracker script, sprite tables).
+- `npm test` runs the unit tests (settings, dHash, classifier, JSON parsing, tracker script, sprite tables, and privacy regressions).
 - **Self-test:** set `ZORO_SMOKE=<folder>` (and optionally `ZORO_SMOKE_AI=http://127.0.0.1:5599/v1` with `node tests/tools/mock-ai.js`). It screenshots every window and runs the whole capture → AI → reaction loop.
 
 **Credits:** pet sprites from [Petdex](https://petdex.dev) community submissions (*Chibi Zoro*, *Zoro*, *Roronoa Zoro: King of Hell*). Zoro and One Piece © Eiichiro Oda / Shueisha / Toei Animation. This is a non-commercial fan project.

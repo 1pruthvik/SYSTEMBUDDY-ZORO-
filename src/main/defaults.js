@@ -57,7 +57,7 @@ const DEFAULTS = {
 
   // ── AI providers ──
   ai: {
-    provider: 'ollama',        // ollama | gemini | openai
+    provider: 'offline',       // offline | ollama | gemini | openai
     ollama: {
       baseUrl: 'http://127.0.0.1:11434',
       visionModel: 'qwen3-vl:4b',

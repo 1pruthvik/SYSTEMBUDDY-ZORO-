@@ -66,7 +66,7 @@ function validate(s) {
       persona: str(o.brain.persona, d.brain.persona, 6000) || d.brain.persona,
     },
     ai: {
-      provider: oneOf(o.ai.provider, ['ollama', 'gemini', 'openai'], d.ai.provider),
+      provider: oneOf(o.ai.provider, ['offline', 'ollama', 'gemini', 'openai'], d.ai.provider),
       ollama: {
         baseUrl: str(o.ai.ollama.baseUrl, d.ai.ollama.baseUrl, 300) || d.ai.ollama.baseUrl,
         visionModel: str(o.ai.ollama.visionModel, d.ai.ollama.visionModel, 200),

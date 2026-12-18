@@ -23,6 +23,13 @@ function createHookServer({ onEvent, getPort }) {
     stop();
     const port = getPort();
     server = http.createServer((req, res) => {
+      // Browser pages must not be able to trigger local events, including via
+      // simple cross-origin GETs or DNS rebinding. CLI hooks send neither header.
+      const host = (req.headers.host || '').toLowerCase();
+      if (!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(host) ||
+          req.headers.origin || (req.headers['sec-fetch-site'] && req.headers['sec-fetch-site'] !== 'none')) {
+        return reply(res, 403, { error: 'browser requests are not allowed' });
+      }
       const u = new URL(req.url, 'http://127.0.0.1');
       if (u.pathname === '/health') return reply(res, 200, { ok: true, app: 'zoro-companion' });
       if (req.method === 'GET' && u.pathname === '/say') {
@@ -44,7 +51,10 @@ function createHookServer({ onEvent, getPort }) {
       return reply(res, 404, { error: 'not found' });
     });
     server.on('error', (e) => { status = { running: false, port, error: e.message }; console.warn('[hooks]', e.message); });
-    server.listen(port, '127.0.0.1', () => { status = { running: true, port, error: null }; });
+    const listeningServer = server;
+    server.listen(port, '127.0.0.1', () => {
+      if (server === listeningServer) status = { running: true, port: listeningServer.address().port, error: null };
+    });
   }
 
   function stop() {

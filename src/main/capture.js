@@ -24,7 +24,9 @@ async function captureRegion(bounds, maxWidth = 1024) {
     thumbnailSize: { width: Math.round(db.width * sf), height: Math.round(db.height * sf) },
   });
   if (!sources.length) return null;
-  const src = sources.find((s) => String(s.display_id) === String(display.id)) || sources[0];
+  // Never substitute a different monitor: its pixels may contain private content.
+  const src = sources.find((s) => String(s.display_id) === String(display.id));
+  if (!src) return null;
   const img = src.thumbnail;
   if (!img || img.isEmpty()) return null;
 

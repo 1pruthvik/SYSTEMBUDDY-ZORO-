@@ -335,7 +335,9 @@ Claude Code: see hooks/claude-settings-example.json (Stop / Notification hooks �
   function renderObProvider() {
     const v = $('input[name=obProv]:checked')?.value || S.ai.provider;
     const box = $('#obProvDetail');
-    if (v === 'ollama') {
+    if (v === 'offline') {
+      box.textContent = 'No downloads or API key. Local commands and reminders work; AI chat and screen analysis require a model.';
+    } else if (v === 'ollama') {
       box.innerHTML = `<div id="obOll">Checking Ollama…</div><div class="row"><button id="obPull" class="primary">⬇ Download ${esc(S.ai.ollama.visionModel)} (3.3 GB)</button><button id="obTest">Test</button></div><div id="obPullProg" class="muted"></div>`;
       refreshOllama().then((r) => {
         const has = r.running && (r.models || []).some((m) => m === S.ai.ollama.visionModel || m === `${S.ai.ollama.visionModel}:latest`);
