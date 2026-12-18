@@ -30,7 +30,8 @@
       S = await call('settings:save', patch);
       fill();
       if (!quiet) toast('Saved');
-    } catch (e) { toast(e.message, true); }
+      return true;
+    } catch (e) { toast(e.message, true); return false; }
   }
 
   // ── tabs ──
@@ -257,7 +258,11 @@
       const r = await call('ai:test', { vision });
       out.textContent = r.ok ? `✓ ${r.ms} ms\n${r.text}` : `✗ ${r.error}`;
       return r;
-    } catch (e) { out.textContent = `✗ ${e.message}`; return { ok: false }; }
+    } catch (e) {
+      const error = e.message || 'The connection test failed.';
+      out.textContent = `✗ ${error}`;
+      return { ok: false, error };
+    }
   }
   $('#testChat').onclick = () => runTest(false);
   $('#testVision').onclick = () => runTest(true);
@@ -356,12 +361,14 @@ Claude Code: see hooks/claude-settings-example.json (Stop / Notification hooks �
         <div class="row"><button class="primary" id="obSaveKey">Save &amp; test</button></div><div id="obKeyMsg" class="muted"></div>`;
       const l = $('#obKeyLink'); if (l) l.onclick = (e) => { e.preventDefault(); zoro.invoke('shell:open', 'https://aistudio.google.com/apikey'); };
       $('#obSaveKey').onclick = async () => {
-        const patch = { secrets: { [key]: $('#obKey').value } };
-        if (v === 'openai') patch.ai = { openai: { baseUrl: $('#obBase').value, visionModel: $('#obModel').value } };
-        await save(patch, true);
+        const patch = { ai: { provider: v }, secrets: { [key]: $('#obKey').value } };
+        if (v === 'openai') patch.ai.openai = { baseUrl: $('#obBase').value, visionModel: $('#obModel').value };
+        const saved = await save(patch, true);
+        if (!saved) { $('#obKeyMsg').textContent = 'Could not save settings. Please try again.'; return; }
+        $('#obKey').value = '';
         $('#obKeyMsg').textContent = 'Testing…';
         const r = await runTest(false);
-        $('#obKeyMsg').textContent = r.ok ? `✓ Works: "${r.text}"` : `✗ ${r.error}`;
+        $('#obKeyMsg').textContent = r.ok ? `✓ Works: "${r.text}"` : `✗ ${r.error || 'The connection test failed.'}`;
       };
     }
   }

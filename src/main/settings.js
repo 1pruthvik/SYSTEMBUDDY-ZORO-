@@ -131,6 +131,7 @@ class Settings {
 
   update(patch) {
     const prev = this.data;
+    const prevSecrets = { ...this.secrets };
     const incoming = { ...patch };
     if (incoming.secrets) {
       for (const [k, v] of Object.entries(incoming.secrets)) {
@@ -142,7 +143,11 @@ class Settings {
     }
     delete incoming.hasKey;
     this.data = validate(deepMerge(this.data, incoming));
-    this.save();
+    try { this.save(); } catch (e) {
+      this.data = prev;
+      this.secrets = prevSecrets;
+      throw new Error(`Could not save settings: ${e.message}`);
+    }
     for (const fn of this.listeners) { try { fn(this.data, prev); } catch (e) { console.error(e); } }
     return this.data;
   }
@@ -150,11 +155,9 @@ class Settings {
   onChange(fn) { this.listeners.push(fn); }
 
   save() {
-    try {
-      fs.mkdirSync(path.dirname(this.file), { recursive: true });
-      const out = { ...this.data, secretsEnc: this._encrypt(this.secrets) };
-      fs.writeFileSync(this.file, JSON.stringify(out, null, 2));
-    } catch (e) { console.error('settings save failed', e); }
+    fs.mkdirSync(path.dirname(this.file), { recursive: true });
+    const out = { ...this.data, secretsEnc: this._encrypt(this.secrets) };
+    fs.writeFileSync(this.file, JSON.stringify(out, null, 2));
   }
 
   _encrypt(obj) {
