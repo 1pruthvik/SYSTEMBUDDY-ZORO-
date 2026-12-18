@@ -36,6 +36,7 @@
         <li class="step" data-step="2">
           <h3>2. Choose Zoro's brain (AI model)</h3>
           <div class="cards3">
+            <label class="choice"><input type="radio" name="obProv" value="offline" /> <b>Offline: no model</b><span>Animation, local commands and reminders without a model or API key. No AI chat or screen analysis.</span></label>
             <label class="choice"><input type="radio" name="obProv" value="ollama" /> <b>Local: Ollama</b><span>Free, private, offline. Needs about 4 GB RAM free. Model from the Ollama library (Qwen3-VL).</span></label>
             <label class="choice"><input type="radio" name="obProv" value="gemini" /> <b>Google Gemini</b><span>Fast, free tier, very smart. Needs an API key. Screenshots go to Google.</span></label>
             <label class="choice"><input type="radio" name="obProv" value="openai" /> <b>OpenAI-compatible</b><span>OpenAI, Groq, OpenRouter, LM Studio and others. Needs a base URL and key.</span></label>
@@ -44,9 +45,9 @@
         </li>
         <li class="step" data-step="3">
           <h3>3. Allow real-time screen watching?</h3>
-          <p>When ON, Zoro looks at <b>only the window you're using</b> (cropped), and only when it changed. That lets him spot errors, know what you're doing and react. Screenshots stay <b>in memory only</b> and are never saved to disk. Private windows, password managers and banking are skipped automatically (edit the list in <i>Screen watching</i>). You can turn it off anytime with <kbd id="obHotkey">Ctrl+Alt+W</kbd>, the tray icon, or by right-clicking Zoro.</p>
-          <label class="switch big"><input type="checkbox" id="obWatch" /> <span>Let Zoro watch my active window</span></label>
-          <p class="muted small">Without it, Zoro still knows which app and window title is active, tracks your time, chats, and nudges you.</p>
+          <p>With an AI model selected, when ON, Zoro looks at <b>only the window you're using</b> (cropped), and only when it changed. That lets him spot errors, know what you're doing and react. Screenshots stay <b>in memory only</b> and are never saved to disk. Private windows, password managers and banking are skipped automatically (edit the list in <i>Screen watching</i>). You can turn it off anytime with <kbd id="obHotkey">Ctrl+Alt+W</kbd>, the tray icon, or by right-clicking Zoro.</p>
+          <label class="switch big"><input type="checkbox" id="obWatch" /> <span>Let Zoro watch my active window (requires an AI model)</span></label>
+          <p class="muted small">Without it, Zoro still knows which app and window title is active, tracks your time, and nudges you. AI chat requires a model. In offline mode, screen analysis is disabled.</p>
         </li>
         <li class="step" data-step="4">
           <h3>4. Voice</h3>
@@ -163,11 +164,13 @@
       <h1>AI model</h1>
       <label>Provider
         <select data-key="ai.provider">
+          <option value="offline">Offline (no model)</option>
           <option value="ollama">Ollama (local, free, private)</option>
           <option value="gemini">Google Gemini</option>
           <option value="openai">OpenAI-compatible</option>
         </select>
       </label>
+      <div class="prov box" data-prov="offline">No model or API key needed. Local commands, animations and reminders work; AI chat and screen analysis are unavailable.</div>
       <div class="prov" data-prov="ollama">
         <div class="box" id="ollamaBox">Checking Ollama…</div>
         <div class="grid2">

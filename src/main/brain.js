@@ -71,7 +71,7 @@ class Brain {
     const changed = !this.current || this.current.hwnd !== info.hwnd || this.current.title !== info.title;
     let category = this.current?.category || 'other';
     if (changed || !this.current) {
-      category = blocked ? 'private' : this.d.classifier.classify(info.procName, info.title, { allowAI: true }).category;
+      category = blocked ? 'private' : this.d.classifier.classify(info.procName, info.title, { allowAI: this.s.ai.provider !== 'offline' }).category;
     }
     const since = this.current && this.current.category === category ? this.current.since : Date.now();
     this.current = { ...info, blocked, category, since };
@@ -179,7 +179,7 @@ class Brain {
   // ── Tier 2: real-time screen understanding ──
   async watchTick() {
     const s = this.s;
-    if (!this.watchingActive || this.away || this.analyzing) return;
+    if (s.ai.provider === 'offline' || !this.watchingActive || this.away || this.analyzing) return;
     const cur = this.current;
     if (!cur || cur.blocked || !cur.bounds) return;
     if (powerMonitor.getSystemIdleTime() > s.watching.idlePauseSec) return;
@@ -265,6 +265,7 @@ class Brain {
   }
 
   async generateLine(event, fallbackKind) {
+    if (this.s.ai.provider === 'offline') return this.pickFallback(fallbackKind);
     try {
       const text = await this.d.getProvider().chat({
         system: P.personaSystem(this.s),

@@ -9,6 +9,7 @@ function createProvider(settings, secrets) {
   const ai = settings.ai;
   const common = { temperature: ai.temperature };
   switch (ai.provider) {
+    case 'offline': return { chat: async () => { throw new Error('Offline mode: AI chat and screen analysis require a model. Local commands still work.'); } };
     case 'gemini': return createGemini(ai.gemini, common, secrets.gemini);
     case 'openai': return createOpenAI(ai.openai, common, secrets.openai);
     case 'ollama':

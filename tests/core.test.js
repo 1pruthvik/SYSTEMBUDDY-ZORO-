@@ -21,7 +21,7 @@ test('settings: validate fills defaults and clamps', () => {
   assert.equal(s.watching.intervalSec, 5);
   assert.equal(s.watching.enabled, false);
   assert.equal(s.brain.talkativeness, 'chatty');
-  assert.equal(s.ai.provider, 'ollama');
+  assert.equal(s.ai.provider, 'offline');
   assert.ok(s.ai.openai.visionModel && 'chatModel' in s.ai.openai);
   assert.ok(s.ai.gemini.visionModel && 'chatModel' in s.ai.gemini);
 });
